@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0F172A">
+    <title>Kamal Brahmbhatt | Strategic Logistics & Supply Chain Leader</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Safety check: Hides elements only if animations can actually run -->
+    <script>document.documentElement.classList.add('js-enabled');</script>
+
+    <style>
+        :root {
+            --midnight-navy: #0F172A;
+            --slate: #334155;
+            --deep-blue: #2563EB;
+            --soft-grey: #F8FAFC;
+            --graphite: #1E293B;
+            --white: #FFFFFF;
+            --muted-teal: #0F766E;
+            --bg-gradient: linear-gradient(135deg, var(--midnight-navy) 0%, var(--graphite) 100%);
+            --accent-gradient: linear-gradient(135deg, var(--deep-blue) 0%, var(--muted-teal) 100%);
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --transition-smooth: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--midnight-navy);
+            color: var(--soft-grey);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-image: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.1) 0%, transparent 50%);
+            overflow-x: clip; 
+            max-width: 100vw;
+        }
+
+        h1, h2, h3, h4 { color: var(--white); line-height: 1.2; margin: 0; }
+        section { padding: 8rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+        .progress-bar {
+            position: fixed;
+            top: 0; left: 0; height: 3px;
+            background: var(--accent-gradient);
+            z-index: 1000; width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px; padding: 2.5rem;
+            transition: var(--transition-smooth);
+        }
+        
+        @media (hover: hover) {
+            .glass-card:hover {
+                transform: translateY(-5px);
+                background: rgba(255, 255, 255, 0.05);
+                border-color: rgba(255, 255, 255, 0.12);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            }
+        }
+
+        /* --- Reveal Animations --- */
+        .reveal {
+            opacity: 1; transform: none;
+            transition: var(--transition-smooth);
+        }
+        
+        .js-enabled .reveal { opacity: 0; transform: translateY(40px); }
+        .js-enabled .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        /* Floating Backgrounds */
+        .blob {
+            position: absolute; filter: blur(80px); z-index: -1; opacity: 0.5; border-radius: 50%;
+            animation: float 12s infinite ease-in-out alternate;
+        }
+        .blob-1 { top: -5%; left: -10%; width: 50vw; height: 50vw; background: var(--deep-blue); }
+        .blob-2 { bottom: -5%; right: -10%; width: 40vw; height: 40vw; background: var(--muted-teal); animation-delay: -6s;}
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 60px) scale(1.15); }
+        }
+
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 1.5rem 2rem;
+            background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border); z-index: 100;
+            display: flex; justify-content: space-between; align-items: center; box-sizing: border-box;
+        }
+
+        .nav-logo { font-weight: 700; font-size: 1.25rem; color: var(--white); text-decoration: none; letter-spacing: -0.5px; }
+        .nav-links a { color: var(--soft-grey); text-decoration: none; margin-left: 2rem; font-size: 0.9rem; font-weight: 500; transition: color 0.3s ease; }
+        .nav-links a:hover { color: var(--white); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 0.875rem 1.75rem; border-radius: 8px; font-weight: 500; font-size: 1rem;
+            text-decoration: none; transition: var(--transition-smooth); cursor: pointer; border: none; gap: 0.5rem;
+        }
+
+        .btn-primary { background: var(--accent-gradient); color: var(--white); box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3); }
+        .btn-secondary { background: transparent; color: var(--white); border: 1px solid var(--glass-border); }
+
+        .hero { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; position: relative; padding-top: 5rem; }
+        
+        .hero-profile {
+            width: 120px; height: 120px; border-radius: 50%; background: var(--accent-gradient);
+            border: 2px solid rgba(255,255,255,0.2); margin-bottom: 2rem; display: flex; align-items: center; justify-content: center;
+            color: var(--white); font-size: 2.5rem; font-weight: 700; letter-spacing: -1px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); letter-spacing: -1px; margin-bottom: 1.5rem; background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: clamp(1.1rem, 2vw, 1.25rem); max-width: 650px; color: #94a3b8; margin-bottom: 2.5rem; }
+        .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+        .kpi-card { text-align: center; padding: 2rem; }
+        .kpi-number { font-size: 3rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; }
+        .kpi-number span.plus { color: var(--deep-blue); }
+        .kpi-label { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 1px; color: #94a3b8; }
+
+        /* --- Dynamic Timeline Settings --- */
+        .timeline { position: relative; padding-left: 2rem; margin-top: 4rem; }
+        .timeline::before { content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 2px; background: var(--glass-border); }
+        .timeline-item { position: relative; margin-bottom: 3rem; }
+        
+        /* The dot starts hollow and rests quietly */
+        .timeline-dot { 
+            position: absolute; left: -2.35rem; top: 1.5rem; width: 16px; height: 16px; 
+            border-radius: 50%; border: 2px solid var(--deep-blue); 
+            background: var(--midnight-navy); 
+            transition: background 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+            box-sizing: border-box;
+        }
+
+        /* When the item receives the 'dot-active' class from scrolling, it fills and glows */
+        .timeline-item.dot-active .timeline-dot {
+            background: var(--deep-blue);
+            box-shadow: 0 0 15px 2px rgba(37, 99, 235, 0.7);
+            transform: scale(1.15);
+        }
+
+        .role-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem; }
+        .role-title { font-size: 1.25rem; font-weight: 600; color: var(--white); }
+        .role-company { color: var(--deep-blue); font-weight: 500; font-size: 1rem; }
+        .role-date { color: #94a3b8; font-size: 0.875rem; padding: 0.25rem 0.75rem; background: rgba(255,255,255,0.05); border-radius: 20px;}
+        .timeline-item ul { padding-left: 1.2rem; color: #cbd5e1; margin-bottom: 1.5rem; }
+        .timeline-item li { margin-bottom: 0.5rem; }
+        .impact-box { background: rgba(37, 99, 235, 0.05); border-left: 3px solid var(--deep-blue); padding: 1rem 1.5rem; border-radius: 0 8px 8px 0; }
+
+        .skills-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem; }
+        .skill-group h3 { margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem;}
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+        .tag { padding: 0.5rem 1rem; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 8px; font-size: 0.875rem; color: #cbd5e1; transition: var(--transition-smooth); }
+
+        .value-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+        .value-card svg { color: var(--deep-blue); margin-bottom: 1rem; display: block; }
+
+        .contact-content { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 700px; margin: 3rem auto 0; gap: 2.5rem; }
+        .contact-info { display: flex; flex-direction: column; gap: 1.5rem; align-items: center; width: 100%; }
+        .contact-item { display: flex; align-items: center; gap: 1rem; color: #cbd5e1; text-decoration: none; transition: color 0.3s; font-size: 1.1rem; word-break: break-word; }
+        .contact-item svg { color: var(--deep-blue); flex-shrink: 0; }
+
+        footer { text-align: center; padding: 3rem 2rem; border-top: 1px solid var(--glass-border); color: #64748b; font-size: 0.875rem; }
+
+        @media (max-width: 768px) {
+            section { padding: 4rem 1.25rem; }
+            .hero { min-height: 100vh; padding-top: 6rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+            .role-header { flex-direction: column; gap: 0.5rem; }
+            .hero-btns { flex-direction: column; width: 100%; }
+            .hero-btns .btn { width: 100%; justify-content: center; }
+            .contact-item { font-size: 1rem; text-align: center; flex-direction: column; gap: 0.5rem; }
+            
+            .timeline { padding-left: 1.5rem; }
+            .timeline::before { left: 0; }
+            /* Mobile adjustment for dot so scaling doesn't push it off-center */
+            .timeline-dot { left: -1.95rem; width: 14px; height: 14px; top: 1.6rem; transform-origin: center; }
+            
+            .glass-card { padding: 1.5rem; }
+            .kpi-number { font-size: 2.5rem; }
+        }
+        
+        .section-title { font-size: 2rem; font-weight: 600; margin-bottom: 1rem; display: inline-block; }
+        .section-subtitle { color: var(--deep-blue); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem; font-weight: 600; display: block; }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <nav>
+        <a href="#" class="nav-logo">KB.</a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#expertise">Expertise</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="reveal" id="heroReveal">
+            <div class="hero-profile">KB</div>
+            <h1>Kamal Brahmbhatt</h1>
+            <p>Strategic Logistics & Supply Chain Leader orchestrating operational excellence, complex transport coordination, and supplier management within high-compliance environments.</p>
+            
+            <div class="hero-btns">
+                <a href="#contact" class="btn btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    Start a Conversation
+                </a>
+                <a href="#experience" class="btn btn-secondary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                    View Experience
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="reveal">
+            <span class="section-subtitle">Executive Summary</span>
+            <h2 class="section-title">Bridging strategic intent with operational execution.</h2>
+            
+            <div class="glass-card" style="margin-top: 2rem;">
+                <p style="font-size: 1.1rem; color: #cbd5e1; margin-bottom: 0;">
+                    Strategic logistics and supply chain leader with over 15 years of experience orchestrating operational excellence, complex transport coordination, and supplier management within high-compliance, time-critical environments. Proven track record in bridging the gap between strategic intent and operational execution to drive continuous improvement, optimize workflows, and strengthen whole-of-supply-chain performance. Adept at transforming performance data into actionable insights, leading cross-functional teams, and architecting scalable delivery models that safeguard service continuity, safety, and commercial outcomes.
+                </p>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="glass-card kpi-card reveal">
+                    <div class="kpi-number"><span class="counter" data-target="15">15</span><span class="plus">+</span></div>
+                    <div class="kpi-label">Years Experience</div>
+                </div>
+                <div class="glass-card kpi-card reveal" style="transition-delay: 0.1s;">
+                    <div class="kpi-number"><span class="counter" data-target="100">100</span><span class="plus">%</span></div>
+                    <div class="kpi-label">Compliance Focus</div>
+                </div>
+                <div class="glass-card kpi-card reveal" style="transition-delay: 0.2s;">
+                    <div class="kpi-number"><span class="counter" data-target="3">3</span></div>
+                    <div class="kpi-label">Strategic Roles</div>
+                </div>
+                <div class="glass-card kpi-card reveal" style="transition-delay: 0.3s;">
+                    <div class="kpi-number"><span class="counter" data-target="4">4</span><span class="plus">+</span></div>
+                    <div class="kpi-label">Core Domains</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="value">
+        <div class="reveal">
+            <span class="section-subtitle">What I Bring</span>
+            <h2 class="section-title">Strategic Value Creation</h2>
+            
+            <div class="value-grid">
+                <div class="glass-card value-card reveal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                    <h3 style="margin-bottom: 0.5rem; font-size: 1.1rem;">Strategic Leadership</h3>
+                    <p style="font-size: 0.9rem; color: #94a3b8;">Transforming performance data into actionable insights and leading cross-functional teams toward shared commercial outcomes.</p>
+                </div>
+                <div class="glass-card value-card reveal" style="transition-delay: 0.1s;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                    <h3 style="margin-bottom: 0.5rem; font-size: 1.1rem;">Risk & Governance</h3>
+                    <p style="font-size: 0.9rem; color: #94a3b8;">Governing enterprise-wide procurement and instituting robust financial controls within high-compliance environments.</p>
+                </div>
+                <div class="glass-card value-card reveal" style="transition-delay: 0.2s;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>
+                    <h3 style="margin-bottom: 0.5rem; font-size: 1.1rem;">Process Optimization</h3>
+                    <p style="font-size: 0.9rem; color: #94a3b8;">Driving data-led operational strategy to eliminate workflow bottlenecks and reduce process friction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="reveal">
+            <span class="section-subtitle">Career Path</span>
+            <h2 class="section-title">Professional Experience</h2>
+
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card">
+                        <div class="role-header">
+                            <div>
+                                <div class="role-title">Logistics & Project All-Rounder, Special Services</div>
+                                <div class="role-company">FedEx Express (formerly TNT Express)</div>
+                            </div>
+                            <div class="role-date">Oct 2019 – Present</div>
+                        </div>
+                        <ul>
+                            <li>Spearhead end-to-end supplier and logistics coordination, architecting resilient operational frameworks that ensure uncompromising safety and regulatory compliance.</li>
+                            <li>Drive data-led operational strategy by analyzing performance metrics to identify and eliminate workflow bottlenecks.</li>
+                            <li>Govern enterprise-wide procurement, invoicing, and service record reviews, instituting robust financial controls and accuracy standards.</li>
+                            <li>Cultivate organizational capability through targeted mentoring, structured onboarding, and operational guidance.</li>
+                        </ul>
+                        <div class="impact-box">
+                            <strong>Selected Impact:</strong> Appointed as the principal strategic operational point-of-contact for all Western Australian logistics activities. Selected by state leadership to deliver strategic process improvement insights at the national staff forum.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card">
+                        <div class="role-header">
+                            <div>
+                                <div class="role-title">Senior Operations Agent – Special Services</div>
+                                <div class="role-company">FedEx Express</div>
+                            </div>
+                            <div class="role-date">Mar 2015 – Oct 2019</div>
+                        </div>
+                        <ul>
+                            <li>Directed the end-to-end lifecycle of time-critical and specialist consignments across highly regulated sectors including government, healthcare, mining, and air cargo.</li>
+                            <li>Led the execution of comprehensive RFQs and expressions of interest, negotiating and managing complex supplier contracts.</li>
+                            <li>Designed and embedded stringent operational safety and load restraint training programs.</li>
+                        </ul>
+                        <div class="impact-box">
+                            <strong>Selected Impact:</strong> Fortified strategic supplier relationships to secure long-term service continuity. Overhauled cargo tracking and invoice reconciliation protocols via enhanced cross-partner collaboration.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card">
+                        <div class="role-header">
+                            <div>
+                                <div class="role-title">Logistics & Supply Chain Lead – Special Services</div>
+                                <div class="role-company">FedEx Express</div>
+                            </div>
+                            <div class="role-date">Sept 2010 – Mar 2015</div>
+                        </div>
+                        <ul>
+                            <li>Managed complex warehousing operations and supply chain logistics for high-value technology inventory.</li>
+                            <li>Championed operational transformations to optimize system productivity, fortify data integrity, and streamline inventory control.</li>
+                            <li>Executed rigorous supplier performance evaluations to spearhead cost-reduction and service optimization initiatives.</li>
+                        </ul>
+                        <div class="impact-box">
+                            <strong>Selected Impact:</strong> Completely restructured storage architecture and recording practices, yielding maximized facility capacity. Played a pivotal role in ensuring seamless data migration during the corporate integration of TNT and FedEx.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="expertise">
+        <div class="reveal">
+            <span class="section-subtitle">Knowledge Base</span>
+            <h2 class="section-title">Core Capabilities & Education</h2>
+
+            <div class="skills-container">
+                <div class="glass-card reveal">
+                    <div class="skill-group">
+                        <h3><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Strategic Leadership</h3>
+                        <div class="skill-tags">
+                            <span class="tag">Strategic Planning</span>
+                            <span class="tag">Continuous Improvement</span>
+                            <span class="tag">Team Development</span>
+                            <span class="tag">Stakeholder Engagement</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card reveal" style="transition-delay: 0.1s;">
+                    <div class="skill-group">
+                        <h3><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Operations & Logistics</h3>
+                        <div class="skill-tags">
+                            <span class="tag">Supply Chain Optimisation</span>
+                            <span class="tag">Transport Coordination</span>
+                            <span class="tag">Warehousing</span>
+                            <span class="tag">Time-Critical Delivery</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card reveal" style="transition-delay: 0.2s;">
+                    <div class="skill-group">
+                        <h3><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg> Commercial & Systems</h3>
+                        <div class="skill-tags">
+                            <span class="tag">Procurement & RFQ</span>
+                            <span class="tag">Supplier Governance</span>
+                            <span class="tag">Regulatory Compliance</span>
+                            <span class="tag">Performance Reporting</span>
+                            <span class="tag">ERP / M365 / SharePoint</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card reveal" style="transition-delay: 0.3s; background: rgba(37, 99, 235, 0.05); border-color: rgba(37, 99, 235, 0.2);">
+                    <div class="skill-group">
+                        <h3><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Education</h3>
+                        <div style="margin-top: 1rem;">
+                            <strong style="color: var(--white); display: block;">Bachelor of Business — Information Systems & E-Commerce</strong>
+                            <span style="color: #94a3b8; font-size: 0.9rem;">Edith Cowan University, Western Australia</span>
+                        </div>
+                        <div style="margin-top: 1.5rem;">
+                            <strong style="color: var(--white); display: block;">Community Leadership</strong>
+                            <span style="color: #94a3b8; font-size: 0.9rem;">Champion of community wellbeing initiatives, driving participation for food drives, blood donation campaigns, and regional fundraising.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="reveal glass-card" style="text-align: center;">
+            <span class="section-subtitle">Get in Touch</span>
+            <h2 class="section-title">Start a Conversation</h2>
+            
+            <div class="contact-content">
+                <p style="color: #cbd5e1; font-size: 1.1rem; max-width: 600px;">
+                    Open to strategic opportunities, collaborations, and leadership roles where operational excellence and robust supply chain frameworks create measurable value.
+                </p>
+                
+                <div class="contact-info">
+                    <a href="mailto:kamalbrahmbhatt@outlook.com" class="contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        kamalbrahmbhatt@outlook.com
+                    </a>
+                    <a href="tel:+61439991819" class="contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        +61 439 991 819
+                    </a>
+                    <a href="https://au.linkedin.com/in/kamal-brahmbhatt-ab5995122" target="_blank" class="contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                        LinkedIn Profile
+                    </a>
+                    <div class="contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Perth, Western Australia
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Kamal Brahmbhatt. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // 1. Controls Top Scroll Progress Bar
+            const updateScroll = () => {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                const progressBar = document.getElementById("progressBar");
+                if (progressBar) progressBar.style.width = scrolled + "%";
+            };
+
+            // 2. Controls Page Section Fades and Timeline Dots
+            const checkReveals = () => {
+                // Section Fades and Counters (One-way animation)
+                const reveals = document.querySelectorAll('.reveal');
+                const revealTrigger = window.innerHeight * 0.9; 
+
+                reveals.forEach(reveal => {
+                    const box = reveal.getBoundingClientRect();
+                    if (box.top < revealTrigger) {
+                        if (!reveal.classList.contains('active')) {
+                            reveal.classList.add('active');
+                            
+                            const counters = reveal.querySelectorAll('.counter');
+                            counters.forEach(counter => {
+                                if (!counter.classList.contains('counted')) {
+                                    counter.classList.add('counted');
+                                    const target = +counter.getAttribute('data-target');
+                                    counter.innerText = "0";
+                                    const duration = 2000;
+                                    const increment = target / (duration / 16);
+                                    let current = 0;
+
+                                    const updateCounter = () => {
+                                        current += increment;
+                                        if (current < target) {
+                                            counter.innerText = Math.ceil(current);
+                                            requestAnimationFrame(updateCounter);
+                                        } else {
+                                            counter.innerText = target;
+                                        }
+                                    };
+                                    updateCounter();
+                                }
+                            });
+                        }
+                    }
+                });
+
+                // Timeline Dots (Two-way scroll animation: Hollow <-> Solid)
+                const timelineItems = document.querySelectorAll('.timeline-item');
+                // The dot lights up when it reaches 75% down your screen
+                const dotTrigger = window.innerHeight * 0.75; 
+                
+                timelineItems.forEach(item => {
+                    const box = item.getBoundingClientRect();
+                    // If you scroll down past the dot, turn it on
+                    // If you scroll back up above the dot, turn it off
+                    if (box.top < dotTrigger) {
+                        item.classList.add('dot-active');
+                    } else {
+                        item.classList.remove('dot-active');
+                    }
+                });
+            };
+
+            // Attach event listeners for scrolling
+            window.addEventListener('scroll', () => {
+                updateScroll();
+                checkReveals();
+            }, { passive: true });
+            
+            window.addEventListener('touchmove', checkReveals, { passive: true });
+            window.addEventListener('resize', checkReveals);
+
+            // Trigger animations immediately on load for anything already visible
+            setTimeout(checkReveals, 100);
+        });
+    </script>
+</body>
+</html>
